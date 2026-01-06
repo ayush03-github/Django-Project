@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>THIS IS THE INDEX PAGE</h1>
+    <h3>my name is {{ name }}</h3>
+    <hr>
+    <h3>
+        LIST OF CITIES
+    </h3>
+    {% for city in cities %}
+    <h5>{{ forloop.counter }}. {{ city }}</h5>
+    {% endfor %}
+    <hr>
+    <h4> List opf phones</h4>
+    <table border="2px" cellpadding="5px">
+        <tr>
+            <th>Model</th>
+            <th>Color</th>
+            <th>Price</th>
+            <th>Brand</th>
+            <th>Rating</th>
+        </tr>
+        {% for data in mobiles %}
+        <tr>
+            <td>{{ data.model }}</td>
+            <td>{{ data.color }}</td>
+            <td>{{ data.price }}</td>
+            <td>{{ data.brand }}</td>
+            <td>{{ data.rating }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <h4 style="font-size: 100px; color: blue; box-shadow: 10px 10px 0px 0px crimson;">List of mobiles under 120000</h4>
+    {% for data in mobiles %}
+            {% if data.price < 120000 %}
+            <h2>{{ data.model }} - {{ data.price }}</h2> <br>
+        {% endif %}
+    {% endfor %}
+</body>
+</html>

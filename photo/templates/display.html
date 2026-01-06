@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Photo Gallery</h1>
+    {% for data in userdata %}
+        <h5>{{ data.name }}</h5>
+        <h5>{{ data.address }}</h5>
+        <h5>{{ data.comment }}</h5>
+    {% endfor %}
+    
+</body>
+</html>
