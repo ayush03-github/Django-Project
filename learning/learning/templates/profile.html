@@ -8,6 +8,14 @@
             <div class="card card-body">
                 <div class="row">
                     <div class="col md-6">
+                    <h6>User Profile Picture</h6>
+
+                    {% if user.userdetails.userpic %}
+                        <img src="{{ user.userdetails.userpic.url }}" height="200px" width="400px"> 
+                    {% endif %}
+                    </div>
+
+                    <div class="col md-6">
                         <h6>Email : {{user.email}}</h6>
                         <h6>Phone : {{user.phone}}</h6>
                         <h6>Address : {{user.address}}</h6>
