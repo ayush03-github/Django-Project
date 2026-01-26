@@ -1,31 +1,43 @@
-{% extends "base.html" %} {% block content %}
+{% extends "base.html" %}
+{% block content %}
 {% load static %}
 
 <div class="container">
   <div class="jumbotron">
-    <div class='card card-body'>
-      <h2>"people who loves the food are always best people"</h2><br>
+
+    <div class="card card-body text-center">
+      <h2>"people who loves the food are always best people"</h2>
       <h2>food is always a good idea.</h2>
-    </div> <br><br>
+    </div>
+
+    <br><br>
 
     <h2>Top Rated Foods</h2>
+
     <div class="row">
       {% for i in allfoods %}
-      <div class='col-md-3'>
         {% if i.rating >= 4 %}
-        <div class='card card-body'>
-          {% if i.food_img %}
-            <img src="{{ i.food_img.url }}" alt="no img">
-          {% else %}
-            <img src="{% static 'static/defaultimg.png' %}" alt="">
-          {% endif %}
-        </div>
-      </div>
-        <a href="{{ i.id }}"> {{ i.name }} </a>
+          <div class="col-md-3 mb-4">
+            <div class="card card-body text-center">
+
+              {% if i.food_img %}
+                <img src="{{ i.food_img.url }}" alt="no img"
+                     style="width: 200px; height: 200px; object-fit: cover; margin: auto;">
+              {% else %}
+                <img src="{% static 'image/defaultimg.png' %}"
+                     style="width: 200px; height: 200px; object-fit: cover; margin: auto;">
+              {% endif %}
+
+              <br>
+
+              <a href="{{ i.id }}"><strong>{{ i.name }}</strong></a>
+
+            </div>
+          </div>
         {% endif %}
       {% endfor %}
     </div>
-    {% comment %} {{ redirect_to_login_immediately }} {% endcomment %}
+
   </div>
 </div>
 

@@ -19,8 +19,14 @@ from django.urls import path,include
 from learnapp import views
 from django.conf import settings
 from django.conf.urls.static import static
+from foods import views
 
 urlpatterns = [
-    path('',include("learnapp.ruls")),
+    path('',include('learnapp.urls')),
+    path('<int:id>',views.food_details),
+    path('allfood',views.allFood,name='allfood'),
+    path('category_foods/<str:category>/',views.category_foods,name='category_foods'),
+    path('addnewfood/',views.addnewfood,name='addnewfood'),
+    path('customize',views.customize,name="customize"),
     path('admin/', admin.site.urls),
-] + static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)
+]+static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)

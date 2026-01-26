@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+
+<h1 class="text-center mb-4">Food Details</h1>
+
+<div class="container">
+  <div class="jumbotron">
+
+    <!-- BREADCRUMB + BUTTON ROW -->
+    <div class="row align-items-center mb-3">
+
+      <!-- LEFT: Breadcrumb -->
+      <div class="col-md-9">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item">
+              <a href="{% url 'allfood' %}">All Foods</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="{% url 'category_foods' 'BIRIYANI' %}">Biriyani</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="{% url 'category_foods' 'BURGER' %}">Burger</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="{% url 'category_foods' 'PIZZA' %}">Pizza</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="{% url 'category_foods' 'DESSERTS' %}">Desserts</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="{% url 'category_foods' 'BREVERAGES' %}">Breverages</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="{% url 'category_foods' 'PASTA' %}">Pasta</a>
+            </li>
+          </ol>
+        </nav>
+      </div>
+
+      <!-- RIGHT: Add Item Button -->
+      {% if request.user.is_authenticated and request.user.userdetails.user_type == 'VENDER' %}
+      <div class="col-md-3 text-end">
+        <a href="{% url 'addnewfood' %}" class="btn btn-primary">
+          Add items <i class="bi bi-plus-circle"></i>
+        </a>
+      </div>
+      {% endif %}
+
+    </div>
+
+    <!-- FOOD LIST -->
+    <div class="row">
+      {% for i in fooditem %}
+      <div class="col-md-4 mb-4 text-center">
+
+        {% if i.food_img %}
+        <a href="{{ i.id }}">
+          <img src="{{ i.food_img.url }}"
+               class="img-fluid rounded"
+               style="width:300px;height:300px;object-fit:cover;">
+        </a>
+        {% else %}
+        <img src="{% static 'image/defaultimg.png' %}"
+             class="img-fluid rounded"
+             style="width:300px;height:300px;object-fit:cover;">
+        {% endif %}
+
+        <br><br>
+        <a href="{{ i.id }}"><strong>{{ i.name }}</strong></a>
+
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

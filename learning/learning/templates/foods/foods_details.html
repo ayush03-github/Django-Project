@@ -1,11 +1,25 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
+
 {% block content %}
+
 <div class="container">
     <div class="jumbotron">
         <h1>Food Details</h1>
+        {{ fooditem.name }}
         <div class="row">
-            {{ fooditem.name }}
-            {{ fooditem.img }}
+            <!-- for image -->
+             <div class="col-md-6">
+                <img src="{{ fooditem.food_img.url }}" alt="no img" width="75%" height="60%">
+             </div>
+             <!-- for details -->
+              <div class="col-md-6">
+                <h2><b>Name</b> : {{ fooditem.name }}</h2>
+                <h3><b>Price</b> : {{ fooditem.price }}</h2>
+                <h3><b>Rating</b> : {{ fooditem.rating }}</h2>
+                <h4><b>Description</b> : {{ fooditem.description }}</h4>
+                <button><a href="{% url 'customize' %}">Customize</a></button>
+                <button>Add to cart</button>
+              </div>
         </div>
     </div>
 </div>

@@ -15,3 +15,13 @@ class UserProfileForm(forms.ModelForm):
         model = UserDetails
         fields = ['phone','address','street','city','zipcode','userpic']
     captcha = ReCaptchaField()
+
+class UserUpdateForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ['username','email']
+
+class UserProfileUpdateForm(forms.ModelForm):
+    class Meta:
+        model = UserDetails
+        fields = ['phone','address','street','city','zipcode','userpic']

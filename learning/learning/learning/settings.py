@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-&qxe_8b8k@9a%!%8x*l%^@efb&ypj9usm4$oeuab*c0qdt$)r('
+SECRET_KEY = 'django-insecure-1qb730o1vuneuov36jv@vl$h#-_rp_-zrtl6!jc=pnza)d97kw'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -39,9 +39,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'learnapp',
-    'crispy_form',
+    'crispy_forms',
     'crispy_bootstrap5',
-    'django_recaptcha'
+    'django_recaptcha',
+    'foods'
 ]
 
 MIDDLEWARE = [
@@ -52,6 +53,14 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+]
+
+PASSWORD_HASHERS = [
+    'django.contrib.auth.hashers.PBKDF2PasswordHasher',
+    'django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher',
+    'django.contrib.auth.hashers.Argon2PasswordHasher',
+    'django.contrib.auth.hashers.BCryptSHA256PasswordHasher',
+    'django.contrib.auth.hashers.BCryptPasswordHasher',
 ]
 
 ROOT_URLCONF = 'learning.urls'
@@ -121,12 +130,17 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR,'media/')
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR,'static')
+]
 
-CRISPY_ALLOWED_TEMPLATES_PACK = "bootstrap50"
-CRISPY_TEMPLATES_PACK = "bootstrap5"
+MEDIA_URL='/media/'
+MEDIA_ROOT=os.path.join(BASE_DIR,'media/')
 
-# recaptcha keys  
-RECAPTCHA_PUBLIC_KEY = ""
-RECAPTCHA_PRIVATE_KEY = ""
+
+CRISPY_ALLOWED_TEMPLATES_PACKS = "bootstrap5"
+CRISPY_TEMPLATE_PACK = "bootstrap5"
+
+
+RECAPTCHA_PUBLIC_KEY = '6LciCTwsAAAAABmhNiLO9D2SYK5ydFWhtrpp0GLk'
+RECAPTCHA_PRIVATE_KEY = '6LciCTwsAAAAANKy2yyxmQYkEV22D-GSXVr64jUb'
